@@ -1,32 +1,25 @@
-// Santal 33 at the Kitchen Table — a beginner's inspired-by perfume recipe.
-// Writes one short text entry to $MAKEFUN_OUTPUT_DIR/entry.txt (or /output).
-
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const lines: string[] = [
-  "Santal 33 at the Kitchen Table",
-  "An inspired-by beginner recipe (not Le Labo's formula). Makes 100.0 g:",
-  "",
-  "Perfumer's alcohol 78.0 g",
-  "Sandalwood oil 8.0 g",
-  "Ambrox (ambroxan) 4.0 g",
-  "Cedarwood oil 3.0 g",
-  "Iris (orris/irone) 2.5 g",
-  "Leather accord 2.0 g",
-  "Papyrus accord 1.0 g",
-  "Cardamom oil 0.8 g",
-  "Violet accord 0.7 g",
-  "Total: 100.0 g",
-  "",
-  "You need a kitchen scale (0.1 g), a glass jar, a spoon, and a dark bottle.",
-  "1) Weigh the alcohol into the jar; if your ambrox is powder, stir it in first until clear. 2) Add sandalwood, cedar, iris, leather and papyrus; stir gently. 3) Add cardamom and violet last — small accents — stir, bottle and cap it.",
-  "Macerate 3-4 weeks in a cool, dark cupboard; shake gently daily for week one, then leave it to cure. The woods soften, the iris turns powdery.",
-  "Safety: patch-test first — dab a little on your inner elbow, wait 24 hours, and stop using it if you get redness, itching or irritation. Keep away from flames; for external use only.",
-];
+const recipe = `Santal 33, Kitchen-Table Edition (inspired-by, not the original formula)
 
-const text = lines.join("\n") + "\n";
+A beginner batch of 100.0 g. Weigh on a 0.1 g scale:
+- Sandalwood oil 18.0 g
+- Iris butter 6.0 g
+- Leather accord 5.0 g
+- Ambrox 4.0 g
+- Cedarwood oil 3.0 g
+- Papyrus oil 2.0 g
+- Cardamom oil 1.0 g
+- Violet leaf absolute 0.6 g
+- Perfumer's alcohol 60.4 g
+Total: 100.0 g
+
+Method: pour the alcohol into a glass jar and stir in the ambrox until it dissolves. Warm the iris butter gently until soft, then blend in the sandalwood, cedar, papyrus and leather. Add the cardamom and violet last so those bright accents stay lively, and swirl everything together. Bottle it in dark glass, shake once a day for the first week, then let it macerate 3-4 weeks in a cool, dark cupboard; curing makes it smoother and creamier.
+
+Safety: patch-test first - dab a little on the inner elbow, wait 24 hours, and stop at once if redness, itching or irritation appears. Keep away from flames and eyes; external use only.`;
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), text, "utf8");
-console.log(`wrote ${text.length} chars to ${join(outDir, "entry.txt")}`);
+writeFileSync(join(outDir, "entry.txt"), recipe, "utf8");
+console.log(`Wrote ${recipe.length} characters to ${join(outDir, "entry.txt")}`);
